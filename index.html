@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPD ERA — Redirect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #39ff00;
+            --green-dim: #1aaa00;
+            --green-glow: rgba(57, 255, 0, 0.45);
+            --dark: #0a0f07;
+            --panel: rgba(6, 12, 3, 0.88);
+            --border: #39ff00;
+            --text: #e8ffe0;
+            --muted: #6b8c60;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated radial rings background */
+        .bg-rings {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(57,255,0,0.07);
+            animation: ringPulse 4s ease-in-out infinite;
+        }
+        .ring:nth-child(1) { width: 220px; height: 220px; animation-delay: 0s; }
+        .ring:nth-child(2) { width: 400px; height: 400px; animation-delay: 0.6s; }
+        .ring:nth-child(3) { width: 580px; height: 580px; animation-delay: 1.2s; }
+        .ring:nth-child(4) { width: 760px; height: 760px; animation-delay: 1.8s; }
+        .ring:nth-child(5) { width: 940px; height: 940px; animation-delay: 2.4s; }
+        @keyframes ringPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.015); }
+        }
+
+        /* Green fog bottom */
+        .fog {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 220px;
+            background: radial-gradient(ellipse at 50% 120%, rgba(57,255,0,0.18) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Diagonal slice top-right */
+        .slice {
+            position: absolute;
+            top: 0; right: 0;
+            width: 0; height: 0;
+            border-top: 260px solid rgba(57,255,0,0.07);
+            border-left: 260px solid transparent;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Grid lines */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(57,255,0,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57,255,0,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Card */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: var(--panel);
+            border: 2px solid var(--green);
+            max-width: 420px;
+            width: 92%;
+            padding: 36px 32px 32px;
+            box-shadow: 0 0 40px var(--green-glow), inset 0 0 30px rgba(57,255,0,0.03);
+            animation: cardIn 0.7s cubic-bezier(.22,1,.36,1) both;
+            clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(28px) scale(0.97); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* Corner accents */
+        .c { position: absolute; width: 14px; height: 14px; }
+        .c::before, .c::after { content:''; position:absolute; background: var(--green); }
+        .c.tl { top: -2px; left: -2px; }
+        .c.tl::before { width: 2px; height: 14px; top:0; left:0; }
+        .c.tl::after  { width: 14px; height: 2px; top:0; left:0; }
+        .c.br { bottom: -2px; right: -2px; }
+        .c.br::before { width: 2px; height: 14px; bottom:0; right:0; }
+        .c.br::after  { width: 14px; height: 2px; bottom:0; right:0; }
+
+        /* Header */
+        .presents {
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 6px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            font-family: 'Rajdhani', sans-serif;
+            animation: fadeUp 0.5s 0.2s both;
+        }
+        .brand {
+            text-align: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            line-height: 1;
+            color: var(--green);
+            text-shadow: 0 0 18px var(--green-glow), 0 0 40px rgba(57,255,0,0.2);
+            text-transform: uppercase;
+            animation: fadeUp 0.5s 0.3s both;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+            margin-bottom: 26px;
+            animation: fadeUp 0.5s 0.4s both;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 26px;
+            animation: fadeUp 0.5s 0.45s both;
+        }
+        .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--green-dim), transparent); }
+        .divider em { font-style: normal; font-size: 0.65rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            animation: fadeUp 0.5s 0.55s both;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text);
+            border: 1.5px solid rgba(57,255,0,0.35);
+            background: rgba(57,255,0,0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(57,255,0,0.12), transparent);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .btn:hover::before { opacity: 1; }
+        .btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+            box-shadow: 0 0 16px var(--green-glow);
+            transform: translateX(4px);
+        }
+        .btn.primary {
+            background: rgba(57,255,0,0.12);
+            border-color: var(--green);
+        }
+        .btn .label { flex: 1; }
+        .btn .icon {
+            width: 22px; height: 22px;
+            opacity: 0.6;
+            transition: opacity 0.25s, transform 0.25s;
+            flex-shrink: 0;
+        }
+        .btn:hover .icon { opacity: 1; transform: translateX(3px); }
+
+        /* Tag badge */
+        .tag {
+            display: inline-block;
+            background: var(--green);
+            color: #000;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 2px 7px;
+            text-transform: uppercase;
+            margin-left: 8px;
+            vertical-align: middle;
+            clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+        }
+
+        /* Footer info */
+        .info-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 26px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(57,255,0,0.12);
+            animation: fadeUp 0.5s 0.65s both;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+        .info-item svg { width: 14px; height: 14px; }
+        .info-item a { color: var(--green-dim); text-decoration: none; }
+        .info-item a:hover { color: var(--green); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* Scan line flicker */
+        .scanline {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(0,0,0,0.08) 3px,
+                rgba(0,0,0,0.08) 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+            border-radius: inherit;
+        }
+        /* Disable blue tap highlight for EVERYTHING clickable */
+* {
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+/* Remove focus outline + highlight */
+button,
+a,
+div,
+span,
+img,
+input,
+textarea,
+select,
+label {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent image blue overlay / long press */
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Prevent selection highlight on cards & UI */
+body {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Allow typing & selecting text ONLY in inputs */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Remove focus ring on tap (mobile) */
+:focus {
+  outline: none;
+}
+
+/* Smooth tap feel like Shopify Dawn */
+button,
+a,
+.card,
+.item {
+  cursor: pointer;
+}
+    </style>
+</head>
+<body>
+
+    <div class="bg-rings">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="slice"></div>
+    <div class="fog"></div>
+
+    <div class="card">
+        <div class="scanline"></div>
+        <div class="c tl"></div>
+        <div class="c br"></div>
+
+        <div class="presents">SPD ERA &nbsp;·&nbsp; Presents</div>
+        <div class="brand">SPD</div>
+        <div class="subtitle">Tactical Redirect System</div>
+
+        <div class="divider">
+            <span></span>
+            <em>Select Destination</em>
+            <span></span>
+        </div>
+
+        <div class="button-group">
+            <a href="https://spdera.vercel.app" class="btn primary" target="_blank">
+                <span class="label">
+                    Go to Website
+                    <span class="tag">Live</span>
+                </span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <a href="rules.pdf" download class="btn">
+                <span class="label">Download Rules PDF</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="info-row">
+            <div class="info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z"/>
+                </svg>
+                8828949250
+            </div>
+            <div class="info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                <a href="https://instagram.com/morinffx_" target="_blank">@morinffx_</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
